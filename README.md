@@ -1,38 +1,46 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Nhost + Next.js Starter
 
-## Getting Started
+A small starter for building Next.js apps on [Nhost](https://nhost.io), with login, protected routes and a GraphQL client in place.
 
-<!-- comment -->
+## What is included
 
-First, run the development server:
+- Magic-link login with Nhost Auth
+- Middleware that sends signed-out visitors to `/login`
+- Apollo Client setup and provider
+- Example `todos` query, used from a hook and from an API route
+- TypeScript and Tailwind CSS
+
+## Get started
+
+You need Node.js and an Nhost project with a `todos` table that has a `title` column.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/jimmiiDev/nhostStarter.git
+cd nhostStarter
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Create `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```env
+NEXT_PUBLIC_NHOST_SUBDOMAIN=your_subdomain
+NEXT_PUBLIC_NHOST_REGION=your_region
+NEXT_PUBLIC_NHOST_GRAPHQL_URL=your_graphql_url
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+Then run `npm run dev` and open http://localhost:3000.
 
-## Learn More
+## Before you use it
 
-To learn more about Next.js, take a look at the following resources:
+`lib/apolloClient.ts` sends a placeholder, `Bearer {YourToken}`. Replace it with the signed-in user's access token so that GraphQL requests are authorised.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+| Path | Purpose |
+|:--|:--|
+| `app/login` | Magic-link login page |
+| `app/api/getTodos` | API route that runs a GraphQL query |
+| `middleware.ts` | Route protection |
+| `lib` | Nhost and Apollo clients |
+| `providers` | React context providers |
+| `hooks`, `graphql` | Example hook and query |
